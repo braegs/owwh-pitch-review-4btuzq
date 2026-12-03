@@ -1,0 +1,24 @@
+name: Unpack source backup
+on:
+  push:
+    branches: [backup]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack _backup payload into real files
+        run: |
+          if [ ! -d _backup ]; then echo "nothing to unpack"; exit 0; fi
+          cat _backup/part-* | tr -d '\n' | base64 -d | tar -xz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q --cached _backup
+          rm -rf _backup
+          git rm -r -q --ignore-unmatch _payload index.html
+          git add -A
+          git commit -m "Unpack source backup (Dec 3, 2026)"
+          git push origin HEAD:backup
