@@ -2,6 +2,9 @@
 Workflow: new-plain, one shot. Last phase run: finish (family -> storyboard -> build -> finish done in sequence).
 Final: Film-Pitch-Deck-DRAFT.pptx (30 slides). Source program: build-src/deck.js (PptxGenJS); start.pptx = its output.
 
+## Private materials
+The raw book cover, Gene's layout photo, Gene's returned Word copy, and the Word copy guides are kept offline on Joshua's computer and are not stored in this public repository. The live deck still uses the cover portrait crop in `v2/assets/cover-portrait.jpg`.
+
 ## Family / design
 Base family: officekit `movie_production_pitch_deck` (copied to family/), re-tuned to match the "Dead Air" reference PDF:
 bg 0B1219, panel 121C26, rules 3A4A59, tan kicker C8976A, cream headline F1ECE4, body C9D0D7, muted 8693A0.
@@ -33,14 +36,14 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 ## v2 (edit, Dec 3 10:00) - status: BLOCKED on cover images
 - Source: build-src/deck-v2.js (theme engine: fade slides 1-5 dark0 -> brown -> mid-tan -> tan; dividers 12/27 and closing 26 dark; text colour auto-picked by WCAG contrast).
 - Palette in v2/palette.json is PROVISIONAL (from the written description; not sampled). The cover JPEG and Gene's layout photo were not readable by the subagent (private files).
-- One-command finish once the cover is in the folder: `bash v2/rebuild.sh v2/ref/cover.jpg` (samples palette with PIL, crops portrait+circle to v2/assets/cover-portrait.jpg, rebuilds pptx, renders, rebuilds web/, takes screenshots). Optional v2/regions.json overrides crop/jacket/dark boxes (fractions).
+- One-command finish once the cover is available offline: `bash v2/rebuild.sh <cover.jpg>` (samples palette with PIL, crops portrait+circle to v2/assets/cover-portrait.jpg, rebuilds pptx, renders, rebuilds web/, takes screenshots). Optional v2/regions.json overrides crop/jacket/dark boxes (fractions).
 - Title lockup fonts: Impact (renders as Anton on box) + Knewave (not on Office machines; falls back in PowerPoint).
 
 ## v2 fix (Dec 3 ~10:20) - deck done
-- Cover + layout read from v2/ref/. Palette SAMPLED (v2/palette.json via v2/sample.py + v2/regions.json). Crop checked by eye: regions.json crop [0.215,0.288,0.98,0.735], aspect 1.17, framed.
+- Cover + layout were sampled from private reference photos now kept offline on Joshua's computer. Palette SAMPLED (v2/palette.json via v2/sample.py + v2/regions.json). Crop checked by eye: regions.json crop [0.215,0.288,0.98,0.735], aspect 1.17, framed.
 - Slide 1 relaid per Gene's sheet: kicker, centred lockup (Impact white + brush 'hitler' PNG), brush tagline PNG, MOVIE CONCEPT, framed portrait right. Slide 26 mirrors it.
 - Fade: 3D3933 -> 513B2A -> 7B5940 -> C49C7B -> E3C9B2 (slides 1-5); dark slides 12, 26, 27.
-- Rebuild: bash v2/rebuild.sh v2/ref/cover.jpg
+- Rebuild: bash v2/rebuild.sh <cover.jpg> (cover file kept offline)
 
 ## v3 (Dec 3, 2026)
 - Film-Pitch-Deck-DRAFT-v3.pptx (static base template, no transitions/animations) + web-v3/ (zip: Film-Pitch-Deck-Web-v3.zip, 8.5MB).
@@ -51,11 +54,11 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 - Aging overlay level = round(9*(i/29)^1.15), aging-0..9.png; kicker/muted contrast min raised to 5.6 so aged edges stay >=4.5 (worst measured 5.34 on slide 30).
 
 ## v4 (edit, Dec 3, 2026 ~1:00 PM CT) - deck done
-- Input: gene-copy/Gene-Copy-Returned.docx (no comments; answers in slides 1, 2, 3 only). Extract: gene-copy/gene-answers.txt.
-- Film-Pitch-Deck-DRAFT-v4.pptx (plain, static aging edges) + web-v4/ (zip Film-Pitch-Deck-Web-v4.zip) + Gene-Copy-Guide-v2.docx (open items only: 4-11, 26 + business Qs).
+- Input: Gene's returned Word copy (kept offline on Joshua's computer; answers in slides 1, 2, 3 only).
+- Film-Pitch-Deck-DRAFT-v4.pptx (plain, static aging edges) + web-v4/ (zip Film-Pitch-Deck-Web-v4.zip). The follow-up Word guide is also kept offline.
 - Source: build-src/deck-v4.js, v4/build_web_v4.py, v4/rebuild-v4.sh, guide-src/build_guide_v2.py.
 - Gene's copy used: slide 1 hook; slide 2 headline + premise + "How do you live without a past?"; slide 3 genre/format/setting. Title typo "WIHOUT" not carried over.
 - Derived from his copy: slide 5 labels (Germany 1919 / New York and San Jose / The Vortex), slide 7 name Sam Weiss (lead inferred - confirm), slide 9 Ben Stein + girlfriends, act-one prompt, tone prompt, slide 30 story-pages note.
 - New AI media: img-premise-vortex (slide 2), img-lead-sam-cave (7), img-closing-battle-circle (26, Gene's cover-art idea); vid-premise-vortex (web slide 2), vid-smoke-battlefield (web 1+26, replaces antenna smoke clip). Projector clip and other images kept.
 - Web: noindex meta in builder, hashchange deep links, relative video paths (no jsDelivr).
-- GitHub braegs/owwh-pitch-review-4btuzq: main = deploy payload + pages.yml (environment removed; Pages is branch mode on `site`); site = published; backup = full source backup (unpacked by .github/workflows/unpack-backup.yml). Repo is PUBLIC.
+- GitHub braegs/owwh-pitch-review-4btuzq: main = deploy payload + pages.yml (environment removed; Pages is branch mode on `site`); site = published; backup = full source backup (unpacked by .github/workflows/unpack-backup.yml). Repo is PUBLIC. Private source materials are kept offline on Joshua's computer.
