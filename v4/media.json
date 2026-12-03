@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "kind": "cover",
+  "key": "cover-portrait",
+  "x": 6.95,
+  "y": 1,
+  "w": 5.7,
+  "h": 4.87
+ },
+ {
+  "n": 2,
+  "kind": "art",
+  "key": "premise-vortex",
+  "x": 8.55,
+  "y": 0,
+  "w": 4.783,
+  "h": 6.85
+ },
+ {
+  "n": 4,
+  "kind": "art",
+  "key": "appeal-desk",
+  "x": 8.55,
+  "y": 0,
+  "w": 4.783,
+  "h": 6.85
+ },
+ {
+  "n": 7,
+  "kind": "art",
+  "key": "lead-sam-cave",
+  "x": 8.55,
+  "y": 0,
+  "w": 4.783,
+  "h": 6.85
+ },
+ {
+  "n": 8,
+  "kind": "art",
+  "key": "antagonist-corridor",
+  "x": 8.55,
+  "y": 0,
+  "w": 4.783,
+  "h": 6.85
+ },
+ {
+  "n": 12,
+  "kind": "art",
+  "key": "business-projector",
+  "x": 8.55,
+  "y": 0,
+  "w": 4.783,
+  "h": 6.85
+ },
+ {
+  "n": 26,
+  "kind": "cover",
+  "key": "closing-battle-circle",
+  "x": 6.95,
+  "y": 1,
+  "w": 5.7,
+  "h": 4.87
+ },
+ {
+  "n": 27,
+  "kind": "art",
+  "key": "appendix-archive",
+  "x": 8.55,
+  "y": 0,
+  "w": 4.783,
+  "h": 6.85
+ }
+]

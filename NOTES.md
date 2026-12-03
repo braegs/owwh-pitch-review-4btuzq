@@ -1,0 +1,51 @@
+# Film Pitch Deck DRAFT - notes
+Workflow: new-plain, one shot. Last phase run: finish (family -> storyboard -> build -> finish done in sequence).
+Final: Film-Pitch-Deck-DRAFT.pptx (30 slides). Source program: build-src/deck.js (PptxGenJS); start.pptx = its output.
+
+## Family / design
+Base family: officekit `movie_production_pitch_deck` (copied to family/), re-tuned to match the "Dead Air" reference PDF:
+bg 0B1219, panel 121C26, rules 3A4A59, tan kicker C8976A, cream headline F1ECE4, body C9D0D7, muted 8693A0.
+Headline Georgia bold 34pt (serif per brief; reference uses Helvetica), body Arial 15-18pt, kicker 11pt caps, footer 9pt
+"[TITLE] / FEATURE FILM CONCEPT" + tan page number. Image areas = "CONCEPT ART PLACEHOLDER" boxes with corner marks (no AI images).
+
+## Layout catalog
+cover (1,26); image-right text (2,4,7,8,12); three-column (3,5,6,9,10,11,14); big numbers 3-4 col + band (13,17,18,21,23);
+table (15,16,22,25); bar chart + side notes (19,20); numbered steps (24); divider (27); sources list (28,29); 2x4 notes grid (30).
+
+## Storyboard
+1 Cover | 2 Premise | 3 At a glance | 4 Appeal | 5 World | 6 Two sides | 7 Lead | 8 Antagonist | 9 Ensemble | 10 Three acts |
+11 Tone | 12 Business divider | 13 Opportunity/Ask | 14 Budget | 15 Genre comps | 16 Recent comps | 17 What comps say |
+18 11.22.63 | 19 Intl share chart | 20 Netflix long tail | 21 Tennessee | 22 Alternatives | 23 ILLUSTRATIVE match stack |
+24 Casting path | 25 Wish list | 26 Closing | 27 Appendix divider | 28 Sources comps | 29 Sources finance/casting | 30 Notes/assumptions
+
+## Facts and sources (all URLs also in slide notes + slides 28-29)
+The Numbers: Valkyrie $90M / $203.9M; Final Countdown WW $56.6M (budget $12.5M per Variety 1980 via Wikipedia);
+Inglourious Basterds $70M / $316.8M; Oppenheimer $100M / $986.2M; Devotion $90M / $21.5M; Ministry $60M / $27.0M; Tomorrow War $200M budget.
+Box Office Mojo: The Covenant $55M / $21.9M. Masters of the Air $250M (THR via Wikipedia). Six Triple Eight 41.1M views H2 2024 (FlixPatrol from Netflix report).
+Netflix What We Watched Jan-Jun 2026 xlsx (checked): 11.22.63 S1 71.7M hrs / 9.9M views; Inglourious 7.5M; Six Triple Eight 3.8M; Oppenheimer 3.3M; Covenant 2023 2.3M.
+11.22.63 5.31M adult viewers (Symphony via Variety, Decider Jun 22 2016). TN grant page checked Dec 3 2026. FFA 2027 overview PDF checked (up to 30%, max EUR 10M).
+Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead Actor Plan" trade sources (not re-verified individually).
+
+## Defects left
+- Fonts Georgia/Arial render on box as Gelasio/Arimo (metric-compatible); fine in PowerPoint.
+- Story slides are bracketed placeholders by design.
+
+## v2 (edit, Dec 3 10:00) - status: BLOCKED on cover images
+- Source: build-src/deck-v2.js (theme engine: fade slides 1-5 dark0 -> brown -> mid-tan -> tan; dividers 12/27 and closing 26 dark; text colour auto-picked by WCAG contrast).
+- Palette in v2/palette.json is PROVISIONAL (from the written description; not sampled). The cover JPEG and Gene's layout photo were not readable by the subagent (private files).
+- One-command finish once the cover is in the folder: `bash v2/rebuild.sh v2/ref/cover.jpg` (samples palette with PIL, crops portrait+circle to v2/assets/cover-portrait.jpg, rebuilds pptx, renders, rebuilds web/, takes screenshots). Optional v2/regions.json overrides crop/jacket/dark boxes (fractions).
+- Title lockup fonts: Impact (renders as Anton on box) + Knewave (not on Office machines; falls back in PowerPoint).
+
+## v2 fix (Dec 3 ~10:20) - deck done
+- Cover + layout read from v2/ref/. Palette SAMPLED (v2/palette.json via v2/sample.py + v2/regions.json). Crop checked by eye: regions.json crop [0.215,0.288,0.98,0.735], aspect 1.17, framed.
+- Slide 1 relaid per Gene's sheet: kicker, centred lockup (Impact white + brush 'hitler' PNG), brush tagline PNG, MOVIE CONCEPT, framed portrait right. Slide 26 mirrors it.
+- Fade: 3D3933 -> 513B2A -> 7B5940 -> C49C7B -> E3C9B2 (slides 1-5); dark slides 12, 26, 27.
+- Rebuild: bash v2/rebuild.sh v2/ref/cover.jpg
+
+## v3 (Dec 3, 2026)
+- Film-Pitch-Deck-DRAFT-v3.pptx (static base template, no transitions/animations) + web-v3/ (zip: Film-Pitch-Deck-Web-v3.zip, 8.5MB).
+- Source: build-src/deck-v3.js, v3/build_web_v3.py, v3/make_aging.py, v3/rebuild-v3.sh (takes ~35s; run in background).
+- Slides 12 + 27 now tan; 26 kept dark as an intentional bookend to slide 1.
+- AI art: slides 2,4,7,8,12,27 (v3/assets/img-*.jpg), caption "AI-GENERATED CONCEPT ART". Same files in pptx and web.
+- Videos (web only): premise-city slide 2, projector slide 12, smoke overlay slides 1+26.
+- Aging overlay level = round(9*(i/29)^1.15), aging-0..9.png; kicker/muted contrast min raised to 5.6 so aged edges stay >=4.5 (worst measured 5.34 on slide 30).

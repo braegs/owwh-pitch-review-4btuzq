@@ -1,0 +1,470 @@
+// Film pitch deck DRAFT. Base family: movie_production_pitch_deck (officekit library),
+// re-tuned to the "Dead Air" reference grid: dark navy, tan kicker, serif headline, footer + page no.
+const pptxgen = require("pptxgenjs");
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
+pres.author = "Joshua Smith & Gene Abel";
+pres.title = "Feature Film Concept - Pitch Deck DRAFT";
+
+const BG = "0B1219", PANEL = "121C26", PANEL2 = "18242F", RULE = "3A4A59";
+const TAN = "C8976A", CREAM = "F1ECE4", BODYC = "C9D0D7", MUTED = "8693A0", BAND = "1A2733";
+const HEAD = "Georgia", BODY = "Arial";
+const L = 0.68, R = 12.65, W = R - L;
+let page = 0;
+
+function base(opts = {}) {
+  const s = pres.addSlide();
+  s.background = { color: BG };
+  page += 1;
+  s._n = page;
+  if (!opts.noFooter) {
+    s.addText(opts.footer || "[TITLE] / FEATURE FILM CONCEPT", { x: L, y: 7.0, w: 6, h: 0.25, fontFace: BODY, fontSize: 9, color: MUTED, margin: 0, charSpacing: 1 });
+    if (!opts.noNum) s.addText(String(page).padStart(2, "0"), { x: 11.9, y: 6.96, w: 0.75, h: 0.3, fontFace: BODY, fontSize: 11, color: TAN, align: "right", margin: 0 });
+  }
+  if (opts.notes) s.addNotes(opts.notes);
+  return s;
+}
+function kicker(s, t, x = L, y = 0.5) {
+  s.addText(t.toUpperCase(), { x, y, w: 7, h: 0.3, fontFace: BODY, fontSize: 11, bold: true, color: TAN, charSpacing: 1.5, margin: 0 });
+}
+function headline(s, t, o = {}) {
+  s.addText(t, Object.assign({ x: L, y: 1.0, w: W, h: 0.8, fontFace: HEAD, fontSize: 34, bold: true, color: CREAM, margin: 0, valign: "top" }, o));
+}
+function body(s, t, o = {}) {
+  s.addText(t, Object.assign({ x: L, y: 2.3, w: 6.6, h: 2.6, fontFace: BODY, fontSize: 18, color: BODYC, margin: 0, valign: "top", paraSpaceAfter: 6 }, o));
+}
+function sub(s, t, o = {}) {
+  s.addText(t, Object.assign({ x: L, y: 1.85, w: W, h: 0.45, fontFace: BODY, fontSize: 16, color: MUTED, margin: 0 }, o));
+}
+function cite(s, t, y = 6.55) {
+  s.addText(t, { x: L, y, w: W, h: 0.35, fontFace: BODY, fontSize: 9, color: MUTED, margin: 0, valign: "bottom", italic: true });
+}
+function rule(s, x, y, w, c = RULE) {
+  s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line: { color: c, width: 1 } });
+}
+function art(s, x, y, w, h, label = "CONCEPT ART PLACEHOLDER", brief) {
+  s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: PANEL }, line: { color: RULE, width: 0.75 } });
+  // corner frame marks
+  const m = 0.25, k = 0.35, c = { color: TAN, width: 1 };
+  [[x + m, y + m, 1, 1], [x + w - m, y + m, -1, 1], [x + m, y + h - m, 1, -1], [x + w - m, y + h - m, -1, -1]].forEach(([cx, cy, dx, dy]) => {
+    s.addShape(pres.shapes.LINE, { x: dx > 0 ? cx : cx - k, y: cy, w: k, h: 0, line: Object.assign({}, c) });
+    s.addShape(pres.shapes.LINE, { x: cx, y: dy > 0 ? cy : cy - k, w: 0, h: k, line: Object.assign({}, c) });
+  });
+  s.addText(label, { x, y: y + h / 2 - 0.3, w, h: 0.35, fontFace: BODY, fontSize: 12, bold: true, color: TAN, align: "center", charSpacing: 2, margin: 0 });
+  s.addText(brief || "[GENE: image brief]", { x: x + 0.4, y: y + h / 2 + 0.1, w: w - 0.8, h: 0.5, fontFace: BODY, fontSize: 11, color: MUTED, align: "center", margin: 0 });
+}
+function threeCol(s, cols, y = 2.6, bodySize = 17, gap = 0.45) {
+  const n = cols.length, cw = (W - gap * (n - 1)) / n;
+  cols.forEach((c, i) => {
+    const x = L + i * (cw + gap);
+    rule(s, x, y, cw);
+    s.addText(c[0].toUpperCase(), { x, y: y + 0.22, w: cw, h: 0.3, fontFace: BODY, fontSize: 12, bold: true, color: TAN, margin: 0, charSpacing: 1 });
+    s.addText(c[1], { x, y: y + 0.85, w: cw, h: 3.0, fontFace: BODY, fontSize: bodySize, color: BODYC, margin: 0, valign: "top", paraSpaceAfter: 6 });
+  });
+}
+function bigNums(s, items, y = 2.55, numSize = 40, colors) {
+  const n = items.length, gap = 0.35, cw = (W - gap * (n - 1)) / n;
+  items.forEach((it, i) => {
+    const x = L + i * (cw + gap);
+    rule(s, x, y, cw, colors ? colors[i] : TAN);
+    s.addText(it[0].toUpperCase(), { x, y: y + 0.22, w: cw, h: 0.3, fontFace: BODY, fontSize: 12, bold: true, color: TAN, margin: 0, charSpacing: 1 });
+    s.addText(it[1], { x, y: y + 0.65, w: cw, h: 0.85, fontFace: HEAD, fontSize: numSize, bold: true, color: CREAM, margin: 0, valign: "middle", fit: "shrink" });
+    s.addText(it[2], { x, y: y + 1.6, w: cw, h: 1.3, fontFace: BODY, fontSize: 15, color: BODYC, margin: 0, valign: "top" });
+  });
+}
+function band(s, t, y = 5.55) {
+  s.addShape(pres.shapes.RECTANGLE, { x: L, y, w: W, h: 0.62, fill: { color: BAND }, line: { type: "none" } });
+  s.addText(t, { x: L + 0.25, y, w: W - 0.5, h: 0.62, fontFace: HEAD, fontSize: 20, bold: true, color: CREAM, margin: 0, valign: "middle" });
+}
+function table(s, rows, o) {
+  const hdr = rows[0].map(t => ({ text: t.toUpperCase(), options: { bold: true, color: TAN, fontSize: 11, fontFace: BODY, fill: { color: BG }, border: [{ type: "none" }, { type: "none" }, { pt: 1, color: TAN }, { type: "none" }] } }));
+  const bodyRows = rows.slice(1).map((r, ri) => r.map((t, ci) => ({ text: t, options: { color: ci === 0 ? CREAM : BODYC, bold: ci === 0, fontSize: o.fontSize || 13, fontFace: BODY, fill: { color: ri % 2 ? BG : PANEL }, border: [{ type: "none" }, { type: "none" }, { pt: 0.5, color: RULE }, { type: "none" }], valign: "middle" } })));
+  s.addTable([hdr, ...bodyRows], Object.assign({ x: L, y: 2.35, w: W, margin: [4, 8, 4, 8], rowH: 0.42 }, o));
+}
+function imgSlide(k, h, tag, para, pressure, notes, artBrief) {
+  const s = base({ notes });
+  kicker(s, k);
+  headline(s, h, { w: 7.2, y: 1.0, h: 0.8 });
+  if (tag) s.addText(tag, { x: L, y: 1.95, w: 7.0, h: 0.95, fontFace: BODY, fontSize: 22, color: CREAM, margin: 0, valign: "top" });
+  body(s, para, { y: tag ? 3.05 : 2.2, w: 7.0, h: 2.4 });
+  if (pressure) s.addText([{ text: "Dramatic pressure: ", options: { bold: true, color: TAN } }, { text: pressure, options: { color: BODYC } }], { x: L, y: 5.75, w: 7.0, h: 0.6, fontFace: BODY, fontSize: 15, margin: 0, valign: "top" });
+  art(s, 8.55, 0, 4.783, 6.85, "CONCEPT ART PLACEHOLDER", artBrief);
+  return s;
+}
+
+/* 1 COVER */
+{
+  const s = base({ noFooter: true, notes: "Cover. Title, hook and author line come from Gene. No AI images of real actors; right panel is a placeholder for concept art." });
+  kicker(s, "Original feature film");
+  s.addText("[GENE:\nTITLE]", { x: L, y: 1.5, w: 7.2, h: 2.6, fontFace: HEAD, fontSize: 66, bold: true, color: CREAM, margin: 0, valign: "top" });
+  s.addText("[GENE: one-line hook]", { x: L, y: 4.25, w: 7.2, h: 0.6, fontFace: BODY, fontSize: 24, color: BODYC, margin: 0 });
+  s.addText("Adapted from the book by Gene Abel", { x: L, y: 4.95, w: 7.2, h: 0.4, fontFace: BODY, fontSize: 16, color: MUTED, margin: 0 });
+  s.addText("A FEATURE FILM CONCEPT  /  PITCH DECK DRAFT", { x: L, y: 6.75, w: 7, h: 0.3, fontFace: BODY, fontSize: 11, bold: true, color: TAN, margin: 0, charSpacing: 1.5 });
+  art(s, 8.55, 0, 4.783, 7.5, "CONCEPT ART PLACEHOLDER", "[GENE: key art brief]");
+}
+/* 2 PREMISE */
+imgSlide("The premise", "[GENE: premise headline]", null,
+  "[GENE: premise paragraph, 3-4 sentences.]\n\nKnown so far: the film is adapted from Gene Abel's book and draws on a large cast of real-world-scale characters. Gene's genre references are World War II films, including time-travel-to-WWII titles such as The Final Countdown.",
+  null, "Premise text pending from Gene. Facts used: Gene's notes (Dec 1-3, 2026).");
+/* 3 AT A GLANCE */
+{
+  const s = base({ notes: "Fill from Gene's pages. Genre hint only from his comps (Valkyrie, The Final Countdown, Inglourious Basterds)." });
+  kicker(s, "[TITLE]");
+  headline(s, "The film at a glance");
+  threeCol(s, [
+    ["Genre", "[GENE: genre]\n\nGene's comps point to World War II / military-historical action, with time travel as a possible element."],
+    ["Format", "Feature-length film for theatrical and/or streaming release.\n\n[GENE: running time, rating target]"],
+    ["Setting", "[GENE: period, places, and where the story moves between]"],
+  ]);
+}
+/* 4 APPEAL */
+imgSlide("The appeal", "[GENE: appeal headline]", null,
+  "[GENE: the central hook in 3-4 sentences: the question the audience keeps asking, and what is at stake.]",
+  null, "Pending Gene's copy.");
+/* 5 WORLD */
+{
+  const s = base({ notes: "World-building columns. Pending Gene's copy." });
+  kicker(s, "[TITLE]");
+  headline(s, "The world of [TITLE]");
+  threeCol(s, [["[GENE: Place / era 1]", "[GENE: 2-3 sentences]"], ["[GENE: Place / era 2]", "[GENE: 2-3 sentences]"], ["[GENE: The hidden force]", "[GENE: 2-3 sentences]"]]);
+}
+/* 6 TWO SIDES */
+{
+  const s = base({ notes: "Two-sided conflict. Pending Gene's copy." });
+  kicker(s, "[TITLE]");
+  headline(s, "Two sides of the conflict");
+  threeCol(s, [["[GENE: Side A]", "[GENE: who they are, what they want, what it costs them]"], ["[GENE: Side B]", "[GENE: who they are, what they want, what it costs them]"]], 2.6, 18, 0.8);
+}
+/* 7 LEAD */
+imgSlide("The lead", "[GENE: Character name]", "[GENE: one-line tagline for the lead.]",
+  "[GENE: age, background, what they want, and what stands in the way. 3-4 sentences.]",
+  "[GENE: the choice that tightens around this character.]", "Lead character. Gene is building the character list (Dec 3).", "[GENE: character art brief; no AI likeness of a real actor]");
+/* 8 ANTAGONIST */
+imgSlide("The antagonist", "[GENE: Character name]", "[GENE: one-line tagline.]",
+  "[GENE: who they are and why they oppose the lead. 3-4 sentences.]",
+  "[GENE: what they must do to keep control.]", "Antagonist. Pending Gene's character list.", "[GENE: character art brief; no AI likeness of a real actor]");
+/* 9 ENSEMBLE */
+{
+  const s = base({ notes: "Gene noted (Dec 3) how many people from the book would be needed in the film; he is deciding which get full descriptions." });
+  kicker(s, "[TITLE]");
+  headline(s, "The circle around the lead");
+  threeCol(s, [["[GENE: Name / role]", "[GENE: 2-3 sentences]"], ["[GENE: Name / role]", "[GENE: 2-3 sentences]"], ["[GENE: Name / role]", "[GENE: 2-3 sentences]"]]);
+}
+/* 10 STORY ENGINE: three acts */
+{
+  const s = base({ notes: "Film structure in three acts (replaces Dead Air's episode slides). Pending Gene's scenes." });
+  kicker(s, "Story");
+  headline(s, "The story in three acts");
+  threeCol(s, [["Act one", "[GENE: setup and inciting event]"], ["Act two", "[GENE: escalation and midpoint turn]"], ["Act three", "[GENE: climax and resolution]"]]);
+}
+/* 11 TONE */
+{
+  const s = base({ notes: "Tone and visual language. Pending Gene / director input." });
+  kicker(s, "[TITLE]");
+  headline(s, "Tone and visual language");
+  threeCol(s, [["Images", "[GENE: palette, light, period texture]"], ["Action", "[GENE: scale and style of set pieces]"], ["Sound", "[GENE: score and sound design]"]]);
+}
+/* 12 SECTION DIVIDER: BUSINESS */
+{
+  const s = base({ notes: "Section divider: the business case." });
+  kicker(s, "The business case");
+  s.addText("The opportunity,\nthe market and\nthe money", { x: L, y: 1.5, w: 7.4, h: 3.2, fontFace: HEAD, fontSize: 48, bold: true, color: CREAM, margin: 0, valign: "top" });
+  s.addText("Comparable titles, audience data, financing paths and casting. Every figure is sourced; illustrative figures are labeled.", { x: L, y: 4.9, w: 7.0, h: 1.0, fontFace: BODY, fontSize: 18, color: BODYC, margin: 0 });
+  art(s, 8.55, 0, 4.783, 6.85, "CONCEPT ART PLACEHOLDER", "[GENE: image brief]");
+}
+/* 13 THE ASK */
+{
+  const s = base({ notes: "Deal as proposed by Zeus (per Joshua). Budget estimate: Gene's industry contact (Dec 2, 2026), unverified. Not a signed term sheet." });
+  kicker(s, "The opportunity / the ask");
+  headline(s, "Zeus commits $10M on one of two triggers");
+  bigNums(s, [
+    ["Zeus commitment", "$10M", "Proposed by Zeus once either trigger is met."],
+    ["Trigger A", "$10M match", "Joshua and Gene raise a matching $10M."],
+    ["Trigger B", "A-list LOI", "OR an A-list actor commitment or Letter of Intent for a key role."],
+    ["Budget estimate", "~$30M+", "Industry contact's estimate; $20-25M may be tight. Unverified."],
+  ], 2.45, 36, [TAN, "6E8CA6", "6E8CA6", "9C5B4A"]);
+  band(s, "Either trigger releases Zeus's $10M toward a ~$30M production");
+  cite(s, "Deal terms: Zeus proposal as relayed by Joshua Smith (Dec 2026), not yet papered. Budget: Gene Abel's industry contact, Dec 2, 2026 (unverified).", 6.2);
+}
+/* 14 BUDGET */
+{
+  const s = base({ notes: "Source: Gene Abel's notes of Dec 2, 2026 conversation with industry contact (name heard as Murray/Morrie). Unverified. Gene is preparing budget drafts." });
+  kicker(s, "Budget");
+  headline(s, "Plan for $30M or more, not $20-25M");
+  threeCol(s, [
+    ["Starting range", "$20-25M: typical budget breakdowns Gene gathered for films in this range."],
+    ["Contact's view", "Closer to $30M+ once distribution, marketing and cast are included. Higher with A-level cast."],
+    ["Next step", "Gene is drafting a line budget. Comparable figures will be restated in 2026 dollars, as the contact advised."],
+  ]);
+  cite(s, "Source: Gene Abel's industry contact (conversation Dec 2, 2026), unverified; Gene's working notes.");
+}
+/* 15 GENRE COMPS */
+{
+  const s = base({ notes: "Sources:\nValkyrie: https://www.the-numbers.com/movie/Valkyrie\nThe Final Countdown gross: https://www.the-numbers.com/movie/Final-Countdown-The ; budget $12.5M per Variety, Aug 13, 1980, cited at https://en.wikipedia.org/wiki/The_Final_Countdown_(film)\nInglourious Basterds: https://www.the-numbers.com/movie/Inglourious-Basterds-(2009)\nFigures are nominal (not inflation-adjusted)." });
+  kicker(s, "Comparable titles / genre reference");
+  headline(s, "Gene's comps: WWII and time travel have paid");
+  table(s, [
+    ["Title", "Year", "Hook", "Budget", "Worldwide gross", "Gross / budget"],
+    ["The Final Countdown", "1980", "Carrier travels back to Dec 6, 1941", "$12.5M", "$56.6M", "4.5x"],
+    ["Valkyrie", "2008", "Plot to assassinate Hitler", "$90M", "$203.9M", "2.3x"],
+    ["Inglourious Basterds", "2009", "Alternate-history WWII", "$70M", "$316.8M", "4.5x"],
+  ], { colW: [2.6, 0.9, 3.6, 1.4, 2.0, 1.47], rowH: 0.62, fontSize: 15 });
+  s.addText("The closest budget match is The Final Countdown: modest cost, high concept, strong multiple. Figures are nominal; 2026-dollar restatement is pending.", { x: L, y: 5.25, w: W, h: 0.8, fontFace: BODY, fontSize: 16, color: BODYC, margin: 0 });
+  cite(s, "Sources: The Numbers (budget, worldwide gross); Final Countdown budget per Variety, Aug 13 1980, via Wikipedia. Final Countdown worldwide includes The Numbers' international estimate.");
+}
+/* 16 RECENT COMPS */
+{
+  const s = base({ notes: "Sources:\nOppenheimer: https://www.the-numbers.com/movie/Oppenheimer-(2023)\nDevotion: https://www.the-numbers.com/movie/Devotion-(2022)\nThe Ministry of Ungentlemanly Warfare: https://www.the-numbers.com/movie/Ministry-of-Ungentlemanly-Warfare-The-(2024)\nThe Covenant: https://www.boxofficemojo.com/title/tt4873118/\nThe Tomorrow War: https://www.the-numbers.com/movie/Tomorrow-War-The\nMasters of the Air: $250M per The Hollywood Reporter (Oct 11, 2019) as cited at https://en.wikipedia.org/wiki/Masters_of_the_Air ; Variety 'up to $20M an episode' https://variety.com/2019/tv/features/cost-of-tv-scripted-series-rises-1203378894/\nThe Six Triple Eight: 41.1M views Jul-Dec 2024 per Netflix engagement report via https://flixpatrol.com/title/the-six-triple-eight/hours/" });
+  kicker(s, "Comparable titles / 2021-2026");
+  headline(s, "Recent comps run from flop to phenomenon");
+  table(s, [
+    ["Title", "Year / outlet", "Fit", "Cost", "Revenue or viewers"],
+    ["Oppenheimer", "2023 / theatrical", "WWII historical epic", "$100M", "$986.2M worldwide (9.9x)"],
+    ["Devotion", "2022 / theatrical", "Military aviation, true story", "$90M", "$21.5M worldwide (0.24x)"],
+    ["The Covenant", "2023 / theatrical", "Modern military action", "$55M", "$21.9M worldwide (0.40x)"],
+    ["Ministry of Ungentlemanly Warfare", "2024 / theatrical", "WWII action, true story", "$60M", "$27.0M worldwide (0.45x)"],
+    ["The Tomorrow War", "2021 / Prime Video", "Time-travel military action", "$200M", "Streaming viewers not public"],
+    ["Masters of the Air", "2024 / Apple TV+", "WWII limited series", "$250M (reported)", "Viewers not public"],
+    ["The Six Triple Eight", "2024 / Netflix", "WWII true story", "Not public", "41.1M views, Jul-Dec 2024"],
+  ], { colW: [3.25, 2.05, 2.75, 1.65, 2.27], rowH: 0.44, fontSize: 13, y: 2.2 });
+  cite(s, "Sources: The Numbers; Box Office Mojo (The Covenant); The Hollywood Reporter via Wikipedia (Masters of the Air); Netflix engagement report via FlixPatrol (The Six Triple Eight). Full URLs in appendix.", 6.45);
+}
+/* 17 WHAT THE COMPS SAY */
+{
+  const s = base({ notes: "Derived from slides 15-16 (The Numbers, Box Office Mojo). Multiples = worldwide gross / production budget; excludes marketing and exhibitor share." });
+  kicker(s, "What the comps say");
+  headline(s, "Budget discipline decides the outcome");
+  bigNums(s, [
+    ["The Final Countdown", "4.5x", "$12.5M budget, high concept. Closest to our budget level."],
+    ["Oppenheimer", "9.9x", "The outlier: an auteur event film at $100M."],
+    ["Devotion / Covenant / Ministry", "0.24-0.45x", "$55-90M military titles that struggled theatrically."],
+  ], 2.45, 44);
+  band(s, "A ~$30M budget keeps the break-even bar far below the $55-90M misses");
+  cite(s, "Multiples are worldwide gross / production budget (The Numbers; Box Office Mojo). They exclude marketing and the theaters' share, so they are not profit.", 6.2);
+}
+/* 18 11/22/63 */
+{
+  const s = base({ notes: "Sources:\nWIRED, Feb 2016 (Hulu's most expensive project at the time): https://www.wired.com/2016/02/hulu-11-22-63/\nSymphony Advanced Media via Variety, reported by Decider Jun 22, 2016 (5.31M adult viewers, 2.53 demo rating): https://decider.com/2016/06/22/netflix-hulu-amazon-ratings-revealed/\nNetflix What We Watched, Jan-Jun 2026 (11.22.63: Season 1, 71.7M hours, 9.9M views, runtime 7:15): https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026 (report xlsx checked Dec 3, 2026); also https://flixpatrol.com/title/112263/hours/" });
+  kicker(s, "Case study / 11.22.63");
+  headline(s, "11.22.63 still draws viewers a decade later");
+  sub(s, "Hulu limited series (2016) about a time traveler trying to stop the JFK assassination; now on Netflix");
+  bigNums(s, [
+    ["Hulu, 2016", "5.31M", "Adult viewers (Symphony Advanced Media, via Variety)."],
+    ["Netflix, Jan-Jun 2026", "9.9M views", "71.7M hours viewed in six months."],
+    ["Cost and revenue", "Not public", "WIRED called it Hulu's most expensive project at the time."],
+  ], 2.6, 40);
+  cite(s, "Sources: Decider (Jun 22, 2016) citing Variety / Symphony Advanced Media; Netflix 'What We Watched' Jan-Jun 2026 report; WIRED (Feb 2016). Budget and revenue have not been disclosed.");
+}
+/* 19 MARKET: international share chart */
+{
+  const s = base({ notes: "International share = international / worldwide box office, from The Numbers pages for each title (links in appendix)." });
+  kicker(s, "Market / audience");
+  headline(s, "WWII hits earn most of their money overseas");
+  s.addChart(pres.charts.BAR, [{ name: "International share of worldwide gross", labels: ["Oppenheimer (2023)", "Inglourious Basterds (2009)", "Valkyrie (2008)", "Ministry of Ungentlemanly Warfare (2024)", "Devotion (2022)"], values: [66.5, 61.9, 59.2, 23.9, 4.4] }], {
+    x: L, y: 2.1, w: 7.6, h: 4.3, barDir: "bar", chartColors: [TAN], showLegend: false, showValue: true, dataLabelFormatCode: '0.0"%"', dataLabelColor: CREAM, dataLabelFontSize: 12,
+    catAxisLabelColor: BODYC, catAxisLabelFontSize: 12, catAxisLabelFontFace: BODY, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 80, valGridLine: { style: "none" }, catGridLine: { style: "none" }, catAxisLineShow: false, catAxisOrientation: "maxMin",
+  });
+  s.addText([
+    { text: "Global titles travel.", options: { bold: true, color: CREAM, breakLine: true } },
+    { text: "The three WWII hits took about 60-67% of their gross outside the US and Canada.", options: { breakLine: true } },
+    { text: " ", options: { breakLine: true } },
+    { text: "The misses stayed home.", options: { bold: true, color: CREAM, breakLine: true } },
+    { text: "Ministry and Devotion earned 76-96% domestically. International pre-sales need an internationally known cast." },
+  ], { x: 8.75, y: 2.3, w: 3.9, h: 3.9, fontFace: BODY, fontSize: 16, color: BODYC, margin: 0, valign: "top" });
+  cite(s, "Source: The Numbers, domestic / international / worldwide box office for each title.");
+}
+/* 20 MARKET: streaming long tail */
+{
+  const s = base({ notes: "Source: Netflix 'What We Watched' engagement report, Jan-Jun 2026 (xlsx downloaded from https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026 on Dec 3, 2026). Views = hours viewed / runtime." });
+  kicker(s, "Market / audience");
+  headline(s, "War titles keep earning views on Netflix");
+  s.addChart(pres.charts.BAR, [{ name: "Views, Jan-Jun 2026 (millions)", labels: ["11.22.63 (2016)", "Inglourious Basterds (2009)", "The Six Triple Eight (2024)", "Oppenheimer (2023)", "The Covenant (2023)"], values: [9.9, 7.5, 3.8, 3.3, 2.3] }], {
+    x: L, y: 2.1, w: 7.6, h: 4.3, barDir: "bar", chartColors: ["6E8CA6"], showLegend: false, showValue: true, dataLabelFormatCode: '0.0"M"', dataLabelColor: CREAM, dataLabelFontSize: 12,
+    catAxisLabelColor: BODYC, catAxisLabelFontSize: 12, catAxisLabelFontFace: BODY, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 12, valGridLine: { style: "none" }, catGridLine: { style: "none" }, catAxisLineShow: false, catAxisOrientation: "maxMin",
+  });
+  s.addText([
+    { text: "Library value.", options: { bold: true, color: CREAM, breakLine: true } },
+    { text: "Films from 2009 and a 2016 series still drew millions of views in one half-year.", options: { breakLine: true } },
+    { text: " ", options: { breakLine: true } },
+    { text: "Why it matters.", options: { bold: true, color: CREAM, breakLine: true } },
+    { text: "Long-tail streaming demand supports licensing value after the theatrical window." },
+  ], { x: 8.75, y: 2.3, w: 3.9, h: 3.9, fontFace: BODY, fontSize: 16, color: BODYC, margin: 0, valign: "top" });
+  cite(s, "Source: Netflix, 'What We Watched' engagement report, January-June 2026. A view = hours viewed / runtime.");
+}
+/* 21 TENNESSEE */
+{
+  const s = base({ notes: "Sources: https://www.tnentertainment.com/film/incentives/grant (checked Dec 3, 2026) ; https://www.tnentertainment.com/film/incentives ; https://www.lbmc.com/blog/tax-benefits-film-tv-production-tennessee/\nAiden (Zeus) said the film can be made anywhere." });
+  kicker(s, "Financing / home base");
+  headline(s, "Tennessee: 25% cash back on in-state spend");
+  bigNums(s, [
+    ["Cash grant", "25%", "Of qualified Tennessee spend, paid after the spend (CPA audit)."],
+    ["Minimum spend", "$500K", "Per project. Wages count up to $500K per resident, $250K per non-resident."],
+    ["Cap", "None", "No per-project cap, but awards are discretionary and subject to available funds."],
+  ], 2.45, 44);
+  band(s, "Call first: Tennessee Entertainment Commission, 615-741-3456");
+  cite(s, "Source: Tennessee Entertainment Commission, Grant Rebate page (tnentertainment.com/film/incentives/grant), checked Dec 3, 2026.", 6.2);
+}
+/* 22 ALTERNATIVES */
+{
+  const s = base({ notes: "Sources:\nNJ: https://www.njeda.gov/film/ ; https://www.njeda.gov/wp-content/uploads/2026/03/FAQ_2026-v1.pdf\nKY: https://apps.legislature.ky.gov/law/acts/26RS/documents/0194.pdf\nGA, NM, LA: https://productioninsure.com/film-tax-incentives/ (third-party 2026 summary); LA caps: https://revenue.louisiana.gov/tax-education-and-faqs/faqs/tax-reform-credits/did-the-motion-picture-production-tax-credit-change/\nGermany: https://www.ffa.de/files/ffa/Neue_Anreizfoerderung_2027/Englisch/1_Brief_Overview-Theatrical_Feature_Films-Producers_2026_11_16.pdf ; https://www.ffa.de/dfff-en" });
+  kicker(s, "Financing / alternatives");
+  headline(s, "Other states pay more, with more strings");
+  table(s, [
+    ["Location", "Incentive", "Type", "Key condition"],
+    ["Tennessee", "25%", "Cash grant", "$500K minimum; discretionary; paid after spend"],
+    ["New Jersey", "35% (40% studio partner)", "Transferable credit", "60% of non-post spend through NJ vendors"],
+    ["Kentucky", "30%; 35% resident crew / some counties", "Refundable credit", "$75M per year statewide"],
+    ["Georgia", "Up to 30% (20% + 10% logo)", "Transferable credit", "$500K minimum"],
+    ["New Mexico", "25% base, uplifts to 40%", "Refundable credit", "Program cap applies"],
+    ["Louisiana", "25% base, uplifts to 40%", "Transferable credit", "$125M per year; post-2025 uplifts unconfirmed"],
+    ["Germany (from Jan 1, 2027)", "Up to 30%, max EUR 10M", "Federal grant", "German co-producer must apply"],
+  ], { colW: [2.75, 3.3, 2.15, 3.77], rowH: 0.44, fontSize: 13, y: 2.2 });
+  cite(s, "Sources: NJEDA; Kentucky 2026 session law (SB 324); ProductionInsure 2026 summary (GA, NM, LA; third-party); Louisiana Dept. of Revenue; FFA overview (Nov 16, 2026). Confirm each with the program office.", 6.45);
+}
+/* 23 ILLUSTRATIVE MATCH STACK */
+{
+  const s = base({ footer: "ILLUSTRATIVE FINANCING PLAN / USD", notes: "ILLUSTRATIVE ONLY. Assumptions, not offers. TN grant: 25% x $18M assumed TN spend = $4.5M (TEC grant terms). Pre-sale / gap: ~15% of a $30M budget, top of the 10-15% range lenders typically allow (DFI Rentals: https://www.dfirentals.com/news/how-do-indie-films-get-financed-equity-gap-loans-tax-credits-completion-bonds). The grant is paid after spend, so a bridge lender is needed; bankable credits borrow ~80-90% of value, uncertain ones 30-50% (https://film.alts.co/resources/producers-guide-tax-credit-borrowing.pdf). Whether a grant counts as 'match' is for Zeus to confirm." });
+  kicker(s, "Illustrative / the $10M match");
+  headline(s, "ILLUSTRATIVE: a $10M match on $30M");
+  sub(s, "Assumes $18M of the $30M is spent in Tennessee. Inputs are assumptions, not offers.");
+  bigNums(s, [
+    ["Tennessee grant", "$4.5M", "25% of an assumed $18M Tennessee spend. Needs a bridge loan."],
+    ["Pre-sales / gap", "$4.5M", "About 15% of budget; requires a named cast and a sales agent."],
+    ["Equity / other", "$1.0M", "Investors, deferrals or other sources."],
+    ["Match total", "$10.0M", "Plus Zeus's $10M = $20M of $30M."],
+  ], 2.45, 38, [TAN, "6E8CA6", "9C5B4A", CREAM]);
+  band(s, "About $10M of the $30M would still need to be financed");
+  cite(s, "ILLUSTRATIVE. Grant terms: Tennessee Entertainment Commission. Gap range: DFI Rentals. Bridge advance rates: film.alts.co guide. Zeus to confirm what counts toward the match.", 6.2);
+}
+/* 24 CASTING PATH */
+{
+  const s = base({ notes: "Process summary from the research Page 'Film Funding & Lead Actor Plan' (Dec 3, 2026) and DFI Rentals financing overview. Standard industry practice; specific terms are negotiated." });
+  kicker(s, "Casting strategy");
+  headline(s, "The path to an A-list Letter of Intent");
+  const steps = [
+    ["01", "Finish the package", "Script or treatment, director, budget and a finance plan that shows the star's fee is funded."],
+    ["02", "Hire a casting director", "They take the script to agents and lend credibility a new team lacks."],
+    ["03", "Formal offer via agent", "Usually pay-or-play: fee guaranteed if the film does not shoot, conditional on funding and a start window."],
+    ["04", "Put the LOI to work", "The attachment triggers Zeus's $10M and lets a sales agent pre-sell territories."],
+  ];
+  const gap = 0.35, cw = (W - gap * 3) / 4;
+  steps.forEach((st, i) => {
+    const x = L + i * (cw + gap);
+    s.addText(st[0], { x, y: 2.4, w: cw, h: 0.8, fontFace: HEAD, fontSize: 40, bold: true, color: TAN, margin: 0 });
+    rule(s, x, 3.3, cw);
+    s.addText(st[1], { x, y: 3.45, w: cw, h: 0.75, fontFace: BODY, fontSize: 18, bold: true, color: CREAM, margin: 0, valign: "top" });
+    s.addText(st[2], { x, y: 4.25, w: cw, h: 2.0, fontFace: BODY, fontSize: 15, color: BODYC, margin: 0, valign: "top" });
+  });
+  cite(s, "Sources: research Page 'Film Funding & Lead Actor Plan' (Dec 3, 2026); DFI Rentals, 'How do indie films get financed'.");
+}
+/* 25 WISH LIST */
+{
+  const s = base({ notes: "WISH LIST, NO CONTACT MADE. Birth dates: Wikipedia infoboxes (checked Dec 3, 2026). Representation per trade reports:\nGlen Powell CAA: https://deadline.com/2021/01/top-gun-maverick-star-glen-powell-signs-with-caa-1234666977/\nBarry Keoghan CAA: https://deadline.com/2026/08/barry-keoghan-signs-caa-1237040472/\nPaul Mescal CAA: https://variety.com/2026/film/news/paul-mescal-jessie-buckley-zeitlin-hold-on-to-your-angels-1236741030/\nCallum Turner WME: https://deadline.com/2025/08/monica-barbaro-callum-turner-one-night-only-will-gluck-1236481748/\nAustin Butler WME: https://en.wikipedia.org/wiki/Austin_Butler\nMiles Teller LBI Entertainment: https://usafilmnews.com/film-news/miles-teller-signs-with-lbi-entertainment-exclusive\nNicholas Hoult UTA (low-confidence source): https://bookingagentinfo.com/celebrity/nicholas-hoult/\nJack O'Connell: US agency not confirmed; https://mn2s.com/booking-agency/talent-roster/jack-o-connell/\nFit notes are judgment, not endorsements." });
+  kicker(s, "Casting / wish list, no contact made");
+  headline(s, "Leads in their 30s with war-film credibility");
+  table(s, [
+    ["Actor", "Born", "Relevant credit", "Representation (confirm)"],
+    ["Austin Butler", "1991", "Masters of the Air (WWII); Elvis", "WME"],
+    ["Glen Powell", "1988", "Top Gun: Maverick", "CAA"],
+    ["Paul Mescal", "1996", "Gladiator II; strong awards profile", "CAA"],
+    ["Nicholas Hoult", "1989", "Period and studio leads", "UTA (low-confidence source)"],
+    ["Barry Keoghan", "1992", "Dunkirk (WWII)", "CAA"],
+    ["Callum Turner", "1990", "Masters of the Air (WWII)", "WME"],
+    ["Miles Teller", "1987", "Top Gun: Maverick", "LBI Entertainment"],
+    ["Jack O'Connell", "1990", "Unbroken (WWII)", "US agency not confirmed"],
+  ], { colW: [2.7, 1.1, 4.6, 3.57], rowH: 0.4, fontSize: 13, y: 2.1 });
+  cite(s, "WISH LIST, NO CONTACT MADE. Birth years: Wikipedia. Representation: Deadline, Variety and other trade reports; can change. Availability and fees not assessed.", 6.45);
+}
+/* 26 CLOSING */
+{
+  const s = base({ noFooter: true, notes: "Closing slide mirrors the cover." });
+  kicker(s, "Original feature film");
+  s.addText("[GENE:\nTITLE]", { x: L, y: 1.5, w: 7.2, h: 2.6, fontFace: HEAD, fontSize: 66, bold: true, color: CREAM, margin: 0, valign: "top" });
+  s.addText("[GENE: closing line]", { x: L, y: 4.25, w: 7.2, h: 0.6, fontFace: BODY, fontSize: 24, color: BODYC, margin: 0 });
+  s.addText("Joshua Smith  /  Gene Abel", { x: L, y: 4.95, w: 7.2, h: 0.4, fontFace: BODY, fontSize: 16, color: MUTED, margin: 0 });
+  art(s, 8.55, 0, 4.783, 7.5, "CONCEPT ART PLACEHOLDER", "[GENE: closing image brief]");
+}
+/* 27 APPENDIX DIVIDER */
+{
+  const s = base({ footer: "APPENDIX", notes: "Appendix." });
+  kicker(s, "Appendix");
+  s.addText("Sources, notes\nand assumptions", { x: L, y: 2.2, w: 10, h: 2.2, fontFace: HEAD, fontSize: 54, bold: true, color: CREAM, margin: 0 });
+  rule(s, L, 4.7, 4, TAN);
+  s.addText("Every figure in this deck, where it came from, and what is still unverified or illustrative.", { x: L, y: 4.95, w: 9, h: 0.8, fontFace: BODY, fontSize: 18, color: BODYC, margin: 0 });
+}
+/* 28-29 SOURCES */
+function srcSlide(title, items) {
+  const s = base({ footer: "APPENDIX / SOURCES", notes: items.map(i => i[0] + ": " + i[1]).join("\n") });
+  kicker(s, "Appendix / sources");
+  headline(s, title, { fontSize: 30, h: 0.7, y: 0.95 });
+  const runs = [];
+  items.forEach((it, i) => {
+    runs.push({ text: it[0] + "  ", options: { bold: true, color: CREAM } });
+    runs.push({ text: it[1], options: { color: BODYC, hyperlink: { url: it[1] }, breakLine: i < items.length - 1 } });
+  });
+  s.addText(runs, { x: L, y: 1.85, w: W, h: 4.95, fontFace: BODY, fontSize: items.length > 16 ? 11 : 12.5, margin: 0, valign: "top", paraSpaceAfter: 4 });
+}
+srcSlide("Sources: comparables and audience", [
+  ["Valkyrie (budget, gross, intl share)", "https://www.the-numbers.com/movie/Valkyrie"],
+  ["The Final Countdown (gross)", "https://www.the-numbers.com/movie/Final-Countdown-The"],
+  ["The Final Countdown (budget, Variety 1980)", "https://en.wikipedia.org/wiki/The_Final_Countdown_(film)"],
+  ["Inglourious Basterds", "https://www.the-numbers.com/movie/Inglourious-Basterds-(2009)"],
+  ["Oppenheimer", "https://www.the-numbers.com/movie/Oppenheimer-(2023)"],
+  ["Devotion", "https://www.the-numbers.com/movie/Devotion-(2022)"],
+  ["The Ministry of Ungentlemanly Warfare", "https://www.the-numbers.com/movie/Ministry-of-Ungentlemanly-Warfare-The-(2024)"],
+  ["The Covenant (Box Office Mojo)", "https://www.boxofficemojo.com/title/tt4873118/"],
+  ["The Tomorrow War", "https://www.the-numbers.com/movie/Tomorrow-War-The"],
+  ["Masters of the Air ($250M, THR via Wikipedia)", "https://en.wikipedia.org/wiki/Masters_of_the_Air"],
+  ["Masters of the Air (Variety, up to $20M/episode)", "https://variety.com/2019/tv/features/cost-of-tv-scripted-series-rises-1203378894/"],
+  ["The Six Triple Eight (Netflix views)", "https://flixpatrol.com/title/the-six-triple-eight/hours/"],
+  ["11.22.63 (WIRED, Hulu's most expensive)", "https://www.wired.com/2016/02/hulu-11-22-63/"],
+  ["11.22.63 (5.31M viewers, Variety/Symphony)", "https://decider.com/2016/06/22/netflix-hulu-amazon-ratings-revealed/"],
+  ["11.22.63 (Netflix hours)", "https://flixpatrol.com/title/112263/hours/"],
+  ["Netflix What We Watched, Jan-Jun 2026", "https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026"],
+]);
+srcSlide("Sources: financing and casting", [
+  ["Tennessee grant rebate", "https://www.tnentertainment.com/film/incentives/grant"],
+  ["Tennessee incentives overview", "https://www.tnentertainment.com/film/incentives"],
+  ["LBMC: Tennessee incentives", "https://www.lbmc.com/blog/tax-benefits-film-tv-production-tennessee/"],
+  ["New Jersey (NJEDA)", "https://www.njeda.gov/film/"],
+  ["New Jersey FAQ 2026", "https://www.njeda.gov/wp-content/uploads/2026/03/FAQ_2026-v1.pdf"],
+  ["Kentucky SB 324 (2026)", "https://apps.legislature.ky.gov/law/acts/26RS/documents/0194.pdf"],
+  ["State summary 2026 (GA, NM, LA; third-party)", "https://productioninsure.com/film-tax-incentives/"],
+  ["Louisiana credit caps", "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/tax-reform-credits/did-the-motion-picture-production-tax-credit-change/"],
+  ["Germany: FFA 2027 scheme overview", "https://www.ffa.de/files/ffa/Neue_Anreizfoerderung_2027/Englisch/1_Brief_Overview-Theatrical_Feature_Films-Producers_2026_11_16.pdf"],
+  ["Germany: FFA / DFFF", "https://www.ffa.de/dfff-en"],
+  ["Gap financing range", "https://www.dfirentals.com/news/how-do-indie-films-get-financed-equity-gap-loans-tax-credits-completion-bonds"],
+  ["Incentive borrowing guide", "https://film.alts.co/resources/producers-guide-tax-credit-borrowing.pdf"],
+  ["Glen Powell / CAA", "https://deadline.com/2021/01/top-gun-maverick-star-glen-powell-signs-with-caa-1234666977/"],
+  ["Barry Keoghan / CAA", "https://deadline.com/2026/08/barry-keoghan-signs-caa-1237040472/"],
+  ["Paul Mescal / CAA", "https://variety.com/2026/film/news/paul-mescal-jessie-buckley-zeitlin-hold-on-to-your-angels-1236741030/"],
+  ["Callum Turner / WME", "https://deadline.com/2025/08/monica-barbaro-callum-turner-one-night-only-will-gluck-1236481748/"],
+  ["Austin Butler (birth date, WME)", "https://en.wikipedia.org/wiki/Austin_Butler"],
+  ["Miles Teller / LBI", "https://usafilmnews.com/film-news/miles-teller-signs-with-lbi-entertainment-exclusive"],
+  ["Nicholas Hoult (low-confidence)", "https://bookingagentinfo.com/celebrity/nicholas-hoult/"],
+  ["Jack O'Connell (UK booking)", "https://mn2s.com/booking-agency/talent-roster/jack-o-connell/"],
+]);
+/* 30 NOTES & ASSUMPTIONS */
+{
+  const s = base({ footer: "APPENDIX / NOTES", notes: "What is unverified or illustrative." });
+  kicker(s, "Appendix / notes and assumptions");
+  headline(s, "What is unverified or illustrative", { fontSize: 30, h: 0.7, y: 0.95 });
+  const items = [
+    ["Story pages", "Title, logline, plot and characters are placeholders marked [GENE: ...]. Nothing in them is invented."],
+    ["Deal terms", "Zeus's $10M and its two triggers are a proposal, not a signed agreement."],
+    ["Budget", "~$30M+ is an industry contact's verbal estimate (Dec 2, 2026). Unverified; line budget pending."],
+    ["Match stack", "ILLUSTRATIVE. $18M Tennessee spend, 15% gap and $1M equity are assumptions. ~$10M of a $30M budget is not yet covered."],
+    ["Incentives", "Tennessee grant is discretionary and paid after spend. GA, NM, LA from a third-party summary. Germany's 2027 rules await EU state-aid notification."],
+    ["Comps", "Budgets are studio-reported estimates; gross is not profit. Figures are nominal, not yet restated in 2026 dollars. Streaming cost and revenue mostly not public."],
+    ["Casting", "Wish list only; no one has been contacted. Representation can change; availability and fees not assessed."],
+    ["Not advice", "Research for discussion, not tax, legal or investment advice."],
+  ];
+  const gap = 0.45, cw = (W - gap) / 2;
+  items.forEach((it, i) => {
+    const col = i % 2, row = Math.floor(i / 2), x = L + col * (cw + gap), y = 1.9 + row * 1.2;
+    rule(s, x, y, cw);
+    s.addText(it[0].toUpperCase(), { x, y: y + 0.1, w: cw, h: 0.28, fontFace: BODY, fontSize: 11, bold: true, color: TAN, margin: 0 });
+    s.addText(it[1], { x, y: y + 0.4, w: cw, h: 0.75, fontFace: BODY, fontSize: 13, color: BODYC, margin: 0, valign: "top" });
+  });
+}
+pres.writeFile({ fileName: __dirname + "/../start.pptx" }).then(f => console.log("wrote", f));

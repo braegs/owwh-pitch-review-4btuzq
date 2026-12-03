@@ -1,0 +1,14 @@
+{
+ "dark0": "3D3933",
+ "dark1": "443F3A",
+ "jacket": "B4835E",
+ "jacket_shadow": "4B382F",
+ "jacket_light": "CFA27A",
+ "maroon": "54312A",
+ "gold": "E1B46C",
+ "red": "E05253",
+ "brown": "513B2A",
+ "tan": "E3C9B2",
+ "ink": "291F1A",
+ "_status": "SAMPLED with PIL from v2/ref/cover.jpg (regions.json). dark0, dark1, jacket*, maroon, gold, red sampled; brown, tan, ink derived."
+}
