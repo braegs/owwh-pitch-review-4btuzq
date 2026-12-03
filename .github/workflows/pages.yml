@@ -5,16 +5,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Pages serves the `site` branch (branch mode). No `environment:` here: the
+  # github-pages environment only allows deployments from `site`, which blocked runs on main.
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +21,7 @@ jobs:
           if [ -d _payload ]; then
             cat _payload/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
           else
-            rsync -a --exclude '.github' --exclude '.git' --exclude '_payload' ./ /tmp/site/
+            cp -a . /tmp/site/ && rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/_payload
           fi
           test -f /tmp/site/index.html
       - name: Publish site branch
@@ -37,18 +34,7 @@ jobs:
           cd /tmp/site-repo
           git checkout --orphan site
           git rm -rf . >/dev/null 2>&1 || true
-          rsync -a /tmp/site/ ./
+          cp -a /tmp/site/. ./
           git add -A
           git commit -m "Publish static site for review"
           git push -f origin site
-      - uses: actions/configure-pages@v5
-        continue-on-error: true
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        continue-on-error: true
-        with:
-          path: /tmp/site
-      - id: deployment
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
