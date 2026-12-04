@@ -14,7 +14,8 @@ jobs:
         run: |
           set -e
           SRC=""
-          if [ -d _backup_v5 ]; then SRC=_backup_v5
+          if [ -d _backup_v6 ]; then SRC=_backup_v6
+          elif [ -d _backup_v5 ]; then SRC=_backup_v5
           elif [ -d _backup ]; then SRC=_backup
           else echo "nothing to unpack"; exit 0; fi
           cat "$SRC"/part-* | tr -d '\n' | base64 -d | tar -xz -C .
@@ -24,5 +25,5 @@ jobs:
           rm -rf "$SRC"
           git rm -r -q --ignore-unmatch _payload index.html
           git add -A
-          git commit -m "Unpack v5 source backup (Dec 3, 2026)"
+          git commit -m "Unpack v6 source backup (Dec 3, 2026)"
           git push origin HEAD:backup
