@@ -18,7 +18,9 @@ jobs:
       - name: Unpack site
         run: |
           mkdir -p /tmp/site
-          if [ -d _payload_v9 ]; then
+          if [ -d _payload_v10 ]; then
+            cat _payload_v10/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
+          elif [ -d _payload_v9 ]; then
             cat _payload_v9/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
           elif [ -d _payload_v8 ]; then
             cat _payload_v8/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
@@ -31,12 +33,12 @@ jobs:
           elif [ -d _payload ]; then
             cat _payload/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
           else
-            cp -a . /tmp/site/ && rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/_payload /tmp/site/_payload_v5 /tmp/site/_payload_v6 /tmp/site/_payload_v7 /tmp/site/_payload_v8 /tmp/site/_payload_v9
+            cp -a . /tmp/site/ && rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/_payload /tmp/site/_payload_v5 /tmp/site/_payload_v6 /tmp/site/_payload_v7 /tmp/site/_payload_v8 /tmp/site/_payload_v9 /tmp/site/_payload_v10
           fi
           test -f /tmp/site/index.html
-          grep -q 'DRAFT v9' /tmp/site/index.html
+          grep -q 'DRAFT v10' /tmp/site/index.html
           test -f /tmp/site/media/vid-mist.mp4
-          test -f /tmp/site/media/vid-premise-vortex.mp4
+          test -f /tmp/site/slides/slide-08.jpg
           test -f /tmp/site/robots.txt
       - name: Publish site branch
         env:
@@ -50,5 +52,5 @@ jobs:
           git rm -rf . >/dev/null 2>&1 || true
           cp -a /tmp/site/. ./
           git add -A
-          git commit -m "Publish static site v9 for review"
+          git commit -m "Publish static site v10 for review"
           git push -f origin site
