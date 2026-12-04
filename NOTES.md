@@ -79,3 +79,12 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 - Credits: Joshua M. Smith appears only as "Pitch deck creative director" (slide 26 and notes). "JOSHUA SMITH / GENE ABEL" was removed. Slide 13 "Joshua and Gene raise..." now reads "The project team raises a matching $10M." The slide 13 citation no longer names him. The pptx author is now Gene P. Abel and the company is GPA Enterprises.
 - Contact, from genepabelbooks.com (homepage, /contact-appearances/, /about-gene-p-abel/), fetched Dec 3, 2026: the site publishes NO email, phone or address. It offers only a Contact & Appearances web form. "GPA Enterprises" does not appear on the site (the name came from Joshua). Used: the site URL plus the contact-form URL, as hyperlinks in the pptx and live links on web slides 1 and 26.
 - QA: check-overlap is clean and the media grid shows only hand-drawn images plus Gene's painted book cover. Renders are in renders/v6-2. Gene-Copy-Guide-v3 is unchanged because the deck credit and contact don't appear in it.
+
+## v7 (Dec 3, 2026), text only, from v6. NOT deployed.
+- Sources: build-src/deck-v7.js, v7/build_web_v7.py, v7/rebuild-v7.sh, guide-src/build_guide_v4.py. Art and layout are unchanged (v7/assets and v7/web-media are copies of v6).
+- ART_CREDIT is "Creative Director: Joshua M. Smith". Slide 26 shows it as "Creative Director, GPA Enterprises: Joshua M. Smith".
+- Slide 13 Trigger A now reads "GPA Enterprises raises a matching $10M." The slide 13 notes and the guide's slide 13 line were updated too.
+- Gene's full name is "Colonel Gene P. Abel, U.S. Army (Ret.)" on slides 1 and 26, the contact block, the pptx author, the slide 14 notes and the web link tooltip. The tight citation lines on slides 13 and 14 use "Col. Gene P. Abel, USA (Ret.)".
+- Slide 1 footer line: font 11 -> 10.5pt and box widened to 8.4in. On slide 26, the based-on line and the contact name are 12.5pt.
+- Gene-Copy-Guide-v4.docx: byline, deal line and author updated. The informal "Gene" in copy notes is unchanged.
+- QA: check-overlap is clean. Renders are in renders/v7-1 and guide-renders/v4.
