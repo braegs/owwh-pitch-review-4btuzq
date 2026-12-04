@@ -88,3 +88,10 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 - Slide 1 footer line: font 11 -> 10.5pt and box widened to 8.4in. On slide 26, the based-on line and the contact name are 12.5pt.
 - Gene-Copy-Guide-v4.docx: byline, deal line and author updated. The informal "Gene" in copy notes is unchanged.
 - QA: check-overlap is clean. Renders are in renders/v7-1 and guide-renders/v4.
+
+## v8 (Dec 3, 2026), from v7. NOT deployed.
+- Sources: build-src/deck-v8.js, v8/build_web_v8.py, v8/rebuild-v8.sh, guide-src/build_guide_v5.py. The assets are copies of v7 plus the replacements below.
+- Credit is exactly "Creative Director: Joshua M. Smith" on slide 26 (ART_CREDIT_SHOWN = ART_CREDIT) and in the notes. The guide v5 byline reads "from Joshua M. Smith, Creative Director".
+- Slide 26 picture: new v8/assets/img-closing-1919-glow.jpg shows the same 1919 street with soft radiant light and mist in the archway, with no spiral; the old vortex file was dropped. Slide 2's picture was also replaced because its spiral plus the winding stream below could read as a "?". The new img-premise-vortex.jpg is a symmetrical radiant blue portal with straight rays, with no stream and no rope coil. A new vid-premise-vortex.mp4 was made from it; frames in v8/frames/premise-portal-strip.jpg show no spiral. The mist overlay (web slides 1 and 26) was checked: shapeless wisps (v8/frames/mist-check.jpg).
+- Gene's name is "Colonel Gene P. Abel, U.S. Army (Ret.)" everywhere it is formal. The short form is removed from the slide 13 and 14 source lines. Slide 14 body text, slide 30 story pages and the slide 13 notes now use the full form. The slide 15 headline is "The author's comps..." at 30pt so it fits on one line. A grep of the pptx XML, web index.html and guide finds no "Col." or "USA (Ret" left.
+- QA: check-overlap is clean. Renders are in renders/v8-3 (final) and guide-renders/v5.
