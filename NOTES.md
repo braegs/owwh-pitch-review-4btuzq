@@ -95,3 +95,21 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 - Slide 26 picture: new v8/assets/img-closing-1919-glow.jpg shows the same 1919 street with soft radiant light and mist in the archway, with no spiral; the old vortex file was dropped. Slide 2's picture was also replaced because its spiral plus the winding stream below could read as a "?". The new img-premise-vortex.jpg is a symmetrical radiant blue portal with straight rays, with no stream and no rope coil. A new vid-premise-vortex.mp4 was made from it; frames in v8/frames/premise-portal-strip.jpg show no spiral. The mist overlay (web slides 1 and 26) was checked: shapeless wisps (v8/frames/mist-check.jpg).
 - Gene's name is "Colonel Gene P. Abel, U.S. Army (Ret.)" everywhere it is formal. The short form is removed from the slide 13 and 14 source lines. Slide 14 body text, slide 30 story pages and the slide 13 notes now use the full form. The slide 15 headline is "The author's comps..." at 30pt so it fits on one line. A grep of the pptx XML, web index.html and guide finds no "Col." or "USA (Ret" left.
 - QA: check-overlap is clean. Renders are in renders/v8-3 (final) and guide-renders/v5.
+
+## v9 (Dec 4, 2026), Gene's budget and 2026-dollar comps, Tennessee incentive. NOT deployed.
+- Input: gene-copy/v6/Gene-2026-Dollars.docx (text in gene-copy/v6/extracted.txt). Sources: build-src/deck-v9.js, v9/build_web_v9.py, v9/rebuild-v9.sh (renders to renders/v9 and renders/v9web), guide-src/build_guide_v6.py.
+- Slide 14: replaced with Gene's draft budget, numbers exactly as written: BTL $13M, ATL $9M, post $6M, contingency $4M, total production $32M, marketing and distribution $5M. His cost-control notes are lightly copyedited (oy->of, Senes->scenes, sound sage->sound stage). The rest of the deck still says ~$30M (slides 13 and 23); $32M is consistent with "$30M or more".
+- Slide 15: added his "2026 budget" and "2026 gross" columns as written: FC $36M/$171M, Valkyrie $140M/$312M, IB $110M/$504M. Note: "Adjusted to 2026 dollars: author's estimates; method not stated." The nominal columns keep the sourced figures.
+- CPI-U spot check (BLS CUUR0000SA0, Oct 2026 = 337.511; annual averages 1980 = 82.4, 2008 = 215.303, 2009 = 214.537):
+  - Valkyrie: $90M -> ~$141M (Gene $140M); $203M -> ~$318M (Gene $312M, -2%). OK.
+  - Inglourious Basterds: $70M -> ~$110M (Gene $110M); $321M -> ~$505M (Gene $504M). OK.
+  - The Final Countdown: $12M -> ~$49M (Gene $36M); $57M -> ~$233M (Gene $171M). About 27% BELOW CPI. Big discrepancy; not changed. Flagged in the guide.
+  - Gene's when-made figures differ slightly from the deck's sources: FC $12M vs $12.5M; IB $321M vs $316.8M (The Numbers). The table keeps the sourced figures.
+- Slide 21 (Tennessee), re-verified Dec 4, 2026 on tnentertainment.com:
+  - Grant: 25%, $500K minimum, no cap (discretionary, subject to available funds), paid after spend with a CPA audit; first $500K of wages per resident. Phone (615) 741.3456 confirmed.
+  - Added: F&E payroll tax credit of 40-50% of qualified payroll (fe-incentive page) and the point-of-purchase sales tax exemption (9.25-9.75%).
+  - Illustration band: 25% of the deck's existing $18M TN-spend assumption = $4.5M (matches slide 23).
+  - Headquarters tax credit: sourced but not applicable ($10M HQ facility + 100 new HQ jobs). Notes and appendix only.
+- Appendix: slide 29 adds the F&E and HQ-credit URLs (10pt when over 21 items); slide 28 adds BLS CPI-U. Slide 30 comps, incentives and budget items were updated.
+- Not placed yet: Gene's "Current Market Demand / Why This Story Works Now / Differentiation" copy from the same file. There is no free slot without renumbering (slides 12 and 27 stay tan), so it is a candidate for v10.
+- QA: check-overlap is clean and every slide in the contact sheet was reviewed. Slide 14's bullets are typed characters, not PowerPoint bullets, which avoids a schema warning.
