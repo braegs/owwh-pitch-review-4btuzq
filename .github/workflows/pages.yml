@@ -18,17 +18,19 @@ jobs:
       - name: Unpack site
         run: |
           mkdir -p /tmp/site
-          if [ -d _payload_v6 ]; then
+          if [ -d _payload_v7 ]; then
+            cat _payload_v7/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
+          elif [ -d _payload_v6 ]; then
             cat _payload_v6/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
           elif [ -d _payload_v5 ]; then
             cat _payload_v5/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
           elif [ -d _payload ]; then
             cat _payload/part-* | tr -d '\n' | base64 -d | gzip -dc | tar -x -C /tmp/site
           else
-            cp -a . /tmp/site/ && rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/_payload /tmp/site/_payload_v5 /tmp/site/_payload_v6
+            cp -a . /tmp/site/ && rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/_payload /tmp/site/_payload_v5 /tmp/site/_payload_v6 /tmp/site/_payload_v7
           fi
           test -f /tmp/site/index.html
-          grep -q 'DRAFT v6' /tmp/site/index.html
+          grep -q 'DRAFT v7' /tmp/site/index.html
           test -f /tmp/site/media/vid-mist.mp4
           test -f /tmp/site/media/vid-premise-vortex.mp4
           test -f /tmp/site/robots.txt
@@ -44,5 +46,5 @@ jobs:
           git rm -rf . >/dev/null 2>&1 || true
           cp -a /tmp/site/. ./
           git add -A
-          git commit -m "Publish static site v6 for review"
+          git commit -m "Publish static site v7 for review"
           git push -f origin site
