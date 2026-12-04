@@ -113,3 +113,11 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 - Appendix: slide 29 adds the F&E and HQ-credit URLs (10pt when over 21 items); slide 28 adds BLS CPI-U. Slide 30 comps, incentives and budget items were updated.
 - Not placed yet: Gene's "Current Market Demand / Why This Story Works Now / Differentiation" copy from the same file. There is no free slot without renumbering (slides 12 and 27 stay tan), so it is a candidate for v10.
 - QA: check-overlap is clean and every slide in the contact sheet was reviewed. Slide 14's bullets are typed characters, not PowerPoint bullets, which avoids a schema warning.
+
+## v10 (Dec 4, 2026, CT)
+- Slide 7: Ben Stein redrawn with an Austin Butler likeness (reference: Wikimedia Commons, Cannes 2025); caption "Ben Stein, casting concept: Austin Butler".
+- Slide 8: person restored; Sam Weiss drawn with a Lewis Pullman likeness (reference: Wikimedia Commons, SDCC 2026), caving helmet, rope, cave mouth; caption "Sam Weiss, casting concept: Lewis Pullman".
+- Slide 9: three face-cropped portraits added (Becky Harris, Rebecca Beck, Jane Harris). Slide 25 lists no actresses, so these are original, non-celebrity character concepts, captioned as such.
+- Slide 25: Lewis Pullman added (born 1993, Top Gun: Maverick, idea for Sam Weiss; representation not yet checked); Butler marked as the Ben Stein idea. Slide 29 sources add Pullman's Wikipedia page.
+- Likenesses are casting concepts only; no contact made with either actor or their representatives. Rights/clearance for using real likenesses in a distributed pitch should be considered before external circulation.
+- Web: same captions as HTML overlays on slides 7-8. Renders: renders/v10/, web screenshots renders/v10/web-*.png.
