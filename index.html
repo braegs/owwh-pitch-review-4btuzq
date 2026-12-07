@@ -88,7 +88,7 @@ font:600 clamp(10px,1.15vw,16px) Arial,Helvetica,sans-serif;letter-spacing:.03em
 <div id="stage"><div id="deck">
 <section class="slide burn dark" data-bg="#3D3933" data-n="1" aria-label="Slide 1 of 30"><img class="base" src="slides/slide-01.jpg" alt="Slide 1" draggable="false"><video class="smoke" muted loop playsinline preload="metadata" poster="media/poster-mist.jpg" data-src="media/vid-mist.mp4"></video><a class="lnk" href="https://www.genepabelbooks.com" target="_blank" rel="noopener" title="GPA Enterprises / Colonel Gene P. Abel, U.S. Army (Ret.): www.genepabelbooks.com" style="left:3.750%;top:89.333%;width:62.252%;height:4.533%"></a><img class="age" src="media/aging-0.png" alt="" draggable="false"></section>
 <section class="slide dark" data-bg="#513B2A" data-n="2" aria-label="Slide 2 of 30"><img class="base" src="slides/slide-02.jpg" alt="Slide 2" draggable="false"><div class="kb" style="left:64.127%;top:0.000%;width:35.873%;height:91.333%"><img class="kbimg" src="media/img-premise-vortex.jpg" alt="" draggable="false"><video class="clip" muted loop playsinline preload="metadata" poster="media/img-premise-vortex.jpg" data-src="media/vid-premise-vortex.mp4"></video></div><img class="age" src="media/aging-0.png" alt="" draggable="false"></section>
-<section class="slide dark" data-bg="#7B5940" data-n="3" aria-label="Slide 3 of 30"><img class="base" src="slides/slide-03.jpg" alt="Slide 3" draggable="false"><img class="age" src="media/aging-0.png" alt="" draggable="false"><button class="narr" type="button" data-n="3" aria-label="Hear from Colonel Gene P. Abel, U.S. Army (Ret.) (play narration for slide 3)"><span class="ic" aria-hidden="true">&#9654;</span><span class="tx">Hear from Colonel Gene P. Abel, U.S. Army (Ret.)</span><span class="bar"><i></i></span></button><audio class="narr-a" preload="none" src="narration/slide-03-gene.m4a"></audio></section>
+<section class="slide dark" data-bg="#7B5940" data-n="3" aria-label="Slide 3 of 30"><img class="base" src="slides/slide-03.jpg" alt="Slide 3" draggable="false"><img class="age" src="media/aging-0.png" alt="" draggable="false"><button class="narr" type="button" data-n="3" aria-label="Hear from Colonel Gene P. Abel, U.S. Army (Ret.) (play narration for slide 3)"><span class="ic" aria-hidden="true">&#9654;</span><span class="tx">Hear from Colonel Gene P. Abel, U.S. Army (Ret.)</span><span class="bar"><i></i></span></button><audio class="narr-a" preload="auto" src="narration/slide-03-gene.m4a"></audio></section>
 <section class="slide" data-bg="#C49C7B" data-n="4" aria-label="Slide 4 of 30"><img class="base" src="slides/slide-04.jpg" alt="Slide 4" draggable="false"><div class="kb" style="left:64.127%;top:0.000%;width:35.873%;height:91.333%"><img class="kbimg" src="media/img-appeal-desk.jpg" alt="" draggable="false"></div><img class="age" src="media/aging-1.png" alt="" draggable="false"></section>
 <section class="slide" data-bg="#E3C9B2" data-n="5" aria-label="Slide 5 of 30"><img class="base" src="slides/slide-05.jpg" alt="Slide 5" draggable="false"><img class="age" src="media/aging-1.png" alt="" draggable="false"></section>
 <section class="slide" data-bg="#E3C9B2" data-n="6" aria-label="Slide 6 of 30"><img class="base" src="slides/slide-06.jpg" alt="Slide 6" draggable="false"><img class="age" src="media/aging-1.png" alt="" draggable="false"></section>
@@ -158,7 +158,7 @@ function go(n,quiet){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;if(typ
  if(prev&&!RM){next.classList.add('in');if(next.classList.contains('burn')&&fwd){glow.classList.remove('go');void glow.offsetWidth;glow.classList.add('go');whoosh()}else{flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
   setTimeout(()=>next.classList.remove('in'),1150)}
  if(prev&&!quiet)click();
- vids(next,true);document.body.style.background=next.dataset.bg;document.getElementById('count').textContent=(i+1)+' / '+S.length;
+ vids(next,true);if(typeof narrArm==='function')narrArm(next);document.body.style.background=next.dataset.bg;document.getElementById('count').textContent=(i+1)+' / '+S.length;
  document.getElementById('progress').style.width=(100*(i+1)/S.length)+'%';
  history.replaceState(null,'','#'+(i+1));document.body.classList.toggle('srcon',next.classList.contains('src'));}
 document.getElementById('prev').onclick=e=>{e.stopPropagation();firstGesture();go(i-1)};
@@ -192,17 +192,38 @@ grain();if(!RM){setInterval(()=>{grain();dust()},83)}
 let ht;function wake(){const u=document.getElementById('ui');u.classList.remove('idle');clearTimeout(ht);ht=setTimeout(()=>u.classList.add('idle'),2800)}
 ['mousemove','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
 
-/* ---------- narration (v11): Colonel Gene P. Abel, click to play, stops on slide change ---------- */
-function narrStop(){document.querySelectorAll('.narr-a').forEach(a=>{if(!a.paused)a.pause();a.currentTime=0});
- document.querySelectorAll('.narr').forEach(b=>{b.classList.remove('playing');b.querySelector('.ic').innerHTML='&#9654;';b.querySelector('.bar i').style.width='0'});
- if(AC&&soundOn)master.gain.setTargetAtTime(0.55,AC.currentTime,.3)}
+/* ---------- narration (v11): Colonel Gene P. Abel's own recordings ----------
+   Auto-starts 3 s after a narrated slide is entered; any slide change stops it at once,
+   rewinds it and cancels a pending timer, so clips never overlap. Browsers block sound
+   until the first click/tap/key: the deck's existing first-gesture unlock (firstGesture)
+   also unlocks narration, and a clip that was blocked starts on that first gesture.
+   Muting the deck sound (M / Sound button) suppresses auto-start; the button still plays. */
+let narrT=null,narrPending=null;
+function narrUI(b,on){b.classList.toggle('playing',on);b.querySelector('.ic').innerHTML=on?'&#10074;&#10074;':'&#9654;';
+ if(AC&&soundOn)master.gain.setTargetAtTime(on?0.12:0.55,AC.currentTime,.3)}
+function narrStop(){clearTimeout(narrT);narrT=null;narrPending=null;
+ document.querySelectorAll('.narr-a').forEach(a=>{if(!a.paused)a.pause();try{a.currentTime=0}catch(e){}});
+ document.querySelectorAll('.narr').forEach(b=>{narrUI(b,false);b.querySelector('.bar i').style.width='0'})}
+function narrPlay(b){const a=b.nextElementSibling;if(!b.closest('.slide').classList.contains('on'))return;
+ const pr=a.play();narrUI(b,true);if(pr)pr.catch(()=>{narrUI(b,false);narrPending=b})}
+function narrArm(sl){clearTimeout(narrT);narrT=null;const b=sl&&sl.querySelector('.narr');if(!b)return;
+ narrT=setTimeout(()=>{narrT=null;if(userMuted)return;narrPlay(b)},3000)}
+const _fgOrig=firstGesture;
+firstGesture=function(){_fgOrig();if(narrPending){const b=narrPending;narrPending=null;narrPlay(b)}};
 document.querySelectorAll('.narr').forEach(b=>{const a=b.nextElementSibling;
- ['click','touchend','touchstart'].forEach(ev=>b.addEventListener(ev,e=>{e.stopPropagation();if(ev==='touchend')e.preventDefault();if(ev!=='touchstart')toggle()},{passive:false}));
- function toggle(){firstGesture();if(a.paused){a.play().then(()=>{b.classList.add('playing');b.querySelector('.ic').innerHTML='&#10074;&#10074;';if(AC&&soundOn)master.gain.setTargetAtTime(0.12,AC.currentTime,.3)}).catch(()=>{})}
-  else{a.pause();b.classList.remove('playing');b.querySelector('.ic').innerHTML='&#9654;';if(AC&&soundOn)master.gain.setTargetAtTime(0.55,AC.currentTime,.3)}}
- a.addEventListener('timeupdate',()=>{if(a.duration)b.querySelector('.bar i').style.width=(100*a.currentTime/a.duration)+'%'});
+ function toggle(){clearTimeout(narrT);narrT=null;narrPending=null;firstGesture();
+  if(a.paused)narrPlay(b);else{a.pause();narrUI(b,false)}}
+ b.addEventListener('click',e=>{e.stopPropagation();toggle()});
+ b.addEventListener('touchstart',e=>{e.stopPropagation()},{passive:true});
+ b.addEventListener('touchend',e=>{e.stopPropagation();e.preventDefault();toggle()},{passive:false});
  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
- a.addEventListener('ended',narrStop)});
+ a.addEventListener('timeupdate',()=>{if(a.duration)b.querySelector('.bar i').style.width=(100*a.currentTime/a.duration)+'%'});
+ a.addEventListener('ended',()=>{narrUI(b,false);b.querySelector('.bar i').style.width='0';try{a.currentTime=0}catch(e){}})});
+/* If narration on this slide was blocked by the browser, the viewer's first click or key
+   only unlocks sound and starts Gene's clip (it does not also change slide). */
+function narrFirst(e){if(narrPending&&!(e.target.closest&&e.target.closest('#ui'))){e.stopImmediatePropagation();if(e.cancelable&&e.type!=='touchend')e.preventDefault();firstGesture()}}
+document.getElementById('stage').addEventListener('click',narrFirst,true);
+addEventListener('keydown',narrFirst,true);
 go((parseInt(location.hash.slice(1))||1)-1,true);
 addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)go(n-1);});
 </script></body></html>
