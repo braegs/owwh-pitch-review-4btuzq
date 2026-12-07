@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our World Without Hitler - Feature Film Concept (DRAFT v10)</title><style>
+<title>Our World Without Hitler - Feature Film Concept (DRAFT v11)</title><style>
 @property --r{syntax:'<percentage>';inherits:false;initial-value:150%}
 html,body{margin:0;height:100%;overflow:hidden;background:#3D3933;transition:background .8s;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
@@ -76,11 +76,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3D3933;transition:bac
  #dust{display:none}
  .smoke,.clip{display:none}
 }
+.narr{position:absolute;left:5.1%;top:76%;z-index:6;display:flex;align-items:center;gap:.6em;cursor:pointer;
+background:rgba(20,16,12,.72);color:#F4EEE4;border:1px solid rgba(225,180,108,.7);border-radius:999px;
+font:600 clamp(10px,1.15vw,16px) Arial,Helvetica,sans-serif;letter-spacing:.03em;padding:.55em 1.1em .55em .6em;transition:background .3s,border-color .3s}
+.narr:hover,.narr:focus-visible{background:rgba(60,40,26,.9);border-color:#E1B46C;outline:none}
+.narr .ic{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;background:#E1B46C;color:#2A1D14;font-size:.95em;flex:none}
+.narr .bar{position:absolute;left:1.2em;right:1.2em;bottom:.22em;height:2px;background:rgba(225,180,108,.25);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .3s}
+.narr .bar i{display:block;height:100%;width:0;background:#E1B46C}
+.narr.playing .bar{opacity:1}
 </style></head><body>
 <div id="stage"><div id="deck">
 <section class="slide burn dark" data-bg="#3D3933" data-n="1" aria-label="Slide 1 of 30"><img class="base" src="slides/slide-01.jpg" alt="Slide 1" draggable="false"><video class="smoke" muted loop playsinline preload="metadata" poster="media/poster-mist.jpg" data-src="media/vid-mist.mp4"></video><a class="lnk" href="https://www.genepabelbooks.com" target="_blank" rel="noopener" title="GPA Enterprises / Colonel Gene P. Abel, U.S. Army (Ret.): www.genepabelbooks.com" style="left:3.750%;top:89.333%;width:62.252%;height:4.533%"></a><img class="age" src="media/aging-0.png" alt="" draggable="false"></section>
 <section class="slide dark" data-bg="#513B2A" data-n="2" aria-label="Slide 2 of 30"><img class="base" src="slides/slide-02.jpg" alt="Slide 2" draggable="false"><div class="kb" style="left:64.127%;top:0.000%;width:35.873%;height:91.333%"><img class="kbimg" src="media/img-premise-vortex.jpg" alt="" draggable="false"><video class="clip" muted loop playsinline preload="metadata" poster="media/img-premise-vortex.jpg" data-src="media/vid-premise-vortex.mp4"></video></div><img class="age" src="media/aging-0.png" alt="" draggable="false"></section>
-<section class="slide dark" data-bg="#7B5940" data-n="3" aria-label="Slide 3 of 30"><img class="base" src="slides/slide-03.jpg" alt="Slide 3" draggable="false"><img class="age" src="media/aging-0.png" alt="" draggable="false"></section>
+<section class="slide dark" data-bg="#7B5940" data-n="3" aria-label="Slide 3 of 30"><img class="base" src="slides/slide-03.jpg" alt="Slide 3" draggable="false"><img class="age" src="media/aging-0.png" alt="" draggable="false"><button class="narr" type="button" data-n="3" aria-label="Hear from Colonel Gene P. Abel, U.S. Army (Ret.) (play narration for slide 3)"><span class="ic" aria-hidden="true">&#9654;</span><span class="tx">Hear from Colonel Gene P. Abel, U.S. Army (Ret.)</span><span class="bar"><i></i></span></button><audio class="narr-a" preload="none" src="narration/slide-03-gene.m4a"></audio></section>
 <section class="slide" data-bg="#C49C7B" data-n="4" aria-label="Slide 4 of 30"><img class="base" src="slides/slide-04.jpg" alt="Slide 4" draggable="false"><div class="kb" style="left:64.127%;top:0.000%;width:35.873%;height:91.333%"><img class="kbimg" src="media/img-appeal-desk.jpg" alt="" draggable="false"></div><img class="age" src="media/aging-1.png" alt="" draggable="false"></section>
 <section class="slide" data-bg="#E3C9B2" data-n="5" aria-label="Slide 5 of 30"><img class="base" src="slides/slide-05.jpg" alt="Slide 5" draggable="false"><img class="age" src="media/aging-1.png" alt="" draggable="false"></section>
 <section class="slide" data-bg="#E3C9B2" data-n="6" aria-label="Slide 6 of 30"><img class="base" src="slides/slide-06.jpg" alt="Slide 6" draggable="false"><img class="age" src="media/aging-1.png" alt="" draggable="false"></section>
@@ -143,7 +151,7 @@ function firstGesture(){if(AC)return;initAudio();if(!userMuted)setSound(true);do
 /* ---------- video handling ---------- */
 function vids(sl,play){sl.querySelectorAll('video').forEach(v=>{if(RM)return;if(play){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('playing')).catch(()=>{})}else{v.pause();v.classList.remove('playing')}})}
 /* ---------- navigation ---------- */
-function go(n,quiet){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;const prev=S[i],next=S[n];const fwd=n>i;i=n;
+function go(n,quiet){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;if(typeof narrStop==='function')narrStop();const prev=S[i],next=S[n];const fwd=n>i;i=n;
  S.forEach(s=>s.classList.remove('in','out'));
  if(prev){prev.classList.remove('on');if(!RM)prev.classList.add('out');vids(prev,false);setTimeout(()=>prev.classList.remove('out'),600)}
  next.classList.add('on');
@@ -183,6 +191,18 @@ grain();if(!RM){setInterval(()=>{grain();dust()},83)}
 /* ---------- UI idle ---------- */
 let ht;function wake(){const u=document.getElementById('ui');u.classList.remove('idle');clearTimeout(ht);ht=setTimeout(()=>u.classList.add('idle'),2800)}
 ['mousemove','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
+
+/* ---------- narration (v11): Colonel Gene P. Abel, click to play, stops on slide change ---------- */
+function narrStop(){document.querySelectorAll('.narr-a').forEach(a=>{if(!a.paused)a.pause();a.currentTime=0});
+ document.querySelectorAll('.narr').forEach(b=>{b.classList.remove('playing');b.querySelector('.ic').innerHTML='&#9654;';b.querySelector('.bar i').style.width='0'});
+ if(AC&&soundOn)master.gain.setTargetAtTime(0.55,AC.currentTime,.3)}
+document.querySelectorAll('.narr').forEach(b=>{const a=b.nextElementSibling;
+ ['click','touchend','touchstart'].forEach(ev=>b.addEventListener(ev,e=>{e.stopPropagation();if(ev==='touchend')e.preventDefault();if(ev!=='touchstart')toggle()},{passive:false}));
+ function toggle(){firstGesture();if(a.paused){a.play().then(()=>{b.classList.add('playing');b.querySelector('.ic').innerHTML='&#10074;&#10074;';if(AC&&soundOn)master.gain.setTargetAtTime(0.12,AC.currentTime,.3)}).catch(()=>{})}
+  else{a.pause();b.classList.remove('playing');b.querySelector('.ic').innerHTML='&#9654;';if(AC&&soundOn)master.gain.setTargetAtTime(0.55,AC.currentTime,.3)}}
+ a.addEventListener('timeupdate',()=>{if(a.duration)b.querySelector('.bar i').style.width=(100*a.currentTime/a.duration)+'%'});
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
+ a.addEventListener('ended',narrStop)});
 go((parseInt(location.hash.slice(1))||1)-1,true);
 addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)go(n-1);});
 </script></body></html>
