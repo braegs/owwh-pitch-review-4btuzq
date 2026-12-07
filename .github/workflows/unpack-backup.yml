@@ -14,7 +14,8 @@ jobs:
         run: |
           set -e
           SRC=""
-          if [ -d _backup_v10 ]; then SRC=_backup_v10
+          if [ -d _backup_v11 ]; then SRC=_backup_v11
+          elif [ -d _backup_v10 ]; then SRC=_backup_v10
           elif [ -d _backup_v9 ]; then SRC=_backup_v9
           elif [ -d _backup_v8 ]; then SRC=_backup_v8
           elif [ -d _backup_v7 ]; then SRC=_backup_v7
@@ -29,5 +30,5 @@ jobs:
           rm -rf "$SRC"
           git rm -r -q --ignore-unmatch _payload index.html
           git add -A
-          git commit -m "Unpack v10 source backup (Dec 4, 2026)"
+          git commit -m "Unpack v11 source backup (Dec 7, 2026)"
           git push origin HEAD:backup
