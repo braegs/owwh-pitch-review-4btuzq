@@ -122,6 +122,16 @@ Birth dates: Wikipedia raw infoboxes. Agencies: from Page "Film Funding & Lead A
 - Likenesses are casting concepts only; no contact made with either actor or their representatives. Rights/clearance for using real likenesses in a distributed pitch should be considered before external circulation.
 - Web: same captions as HTML overlays on slides 7-8. Renders: renders/v10/, web screenshots renders/v10/web-*.png.
 
+## v11.2 (Dec 10, 2026, CT), Gene's new recordings for slides 19 and 25
+- Source: Gene's recording attached in chat by Joshua on Dec 10 (91.8 s mp4; audio track only). Box copy: /workspace/gene-abel/audio-slides/chat_dec10_plates_10_25.mp4.
+- Gene says "This will be the recording for plate number 19" and "the next one is for plate number 25". Joshua's "plate 10" was a slip: the content is the slide 19 script (overseas earnings, Ministry and Devotion, casting). Slide 10's 139.7 s clip is unchanged.
+- Cuts (source seconds): slide 19 = 8.20-45.85, slide 25 = 56.50-87.55. Both labels and Gene's "Okay, then..." between plates are removed. Re-transcribed after the cut: 19 starts "Not every World War II movie succeeds" and ends "...shown the most success."; 25 starts "As we said earlier, a cast with a following overseas..." and ends "...No one on it has been contacted yet."
+- Same processing as the other clips (cut3.py = cut2.py with the new source): pauses over 1.6 s shortened to 1.1 s, 0.12 s fade in, 0.35 s fade out, loudnorm I=-18 LUFS / TP -1.5 dB, mono AAC 128 kbps. Slide 19 = 37.7 s (replaces the 15.0 s first-attempt clip, which is kept unpublished on the box at /workspace/gene-abel/audio-slides/unpublished/slide-19-gene_v11.1_old-15.0s.m4a). Slide 25 = 31.1 s (new).
+- Narrated slides now: 1-15, 19, 25, 26 (18). Slides 21 and 23 stay silent. The other 16 clips are byte-identical to v11.1.
+- Files: Film-Pitch-Deck-DRAFT-v11.2.pptx, Film-Pitch-Deck-Web-v11.2.zip, web-v11.2/. Title "DRAFT v11.2". Same web behavior and PPTX timing as v11. The PPTX went through `office validate --repair` (image/jpg content types and the shared notes theme, both inherited from v10); it then passes clean.
+- Tested headless (v11/test_multi_v112.py etc. on web-v11.2): all 18 narrated slides silent at +2.7 s and playing at +3.4 s; 21 and 23 silent; at most 1 audio at once; rapid nav, stop/rewind on leave, mute, phone tap and blocked-autoplay first gesture all pass.
+- Renders: renders/v11.2/.
+
 ## v11 (Dec 7, 2026, CT), Gene's narration on 17 slides (v11.1 update, 1:48 PM CT)
 - v11.1 (Joshua, Dec 7, 1:48 PM CT): Gene's audio REMOVED from slides 21 and 23, in both web and PPTX (no button, no audio element or timer, no embedded media, no timing, no label). Slides 21 and 23 are canonically identical to v10 in the PPTX. The clips stay on the box only and are not published (/workspace/gene-abel/audio-slides/clips/ and unpublished/). Slide 19 keeps its audio for now. The other 17 narrated slides are unchanged.
 - Audio is ONLY Gene's own recordings, audio track only (no AI or other voice, no video).

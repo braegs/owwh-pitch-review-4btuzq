@@ -10,7 +10,7 @@ from lxml import etree
 SRC,DST=sys.argv[1],sys.argv[2]
 import json,os
 CFG=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"narration.json")))
-WEB=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","web-v11")
+WEB=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",os.environ.get("WEBDIR","web-v11"))
 NARR={int(k):os.path.join(WEB,v["src"]) for k,v in CFG.items()}
 POS={int(k):v["pos"] for k,v in CFG.items()}
 LABEL="Hear from Colonel Gene P. Abel, U.S. Army (Ret.)"

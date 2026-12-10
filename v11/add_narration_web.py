@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v11: add Colonel Gene P. Abel narration players to web deck (v10 -> v11).
 Add a plate later: drop narration/slide-NN-gene.m4a and add NN to NARR below, rerun."""
-import re,sys,os
+import os,re,sys,os
 SRC,DST=sys.argv[1],sys.argv[2]
 import json
 CFG=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"narration.json")))
@@ -9,7 +9,7 @@ NARR={int(k):v["src"] for k,v in CFG.items()}
 POS={int(k):v["pos"] for k,v in CFG.items()}
 LABEL="Hear from Colonel Gene P. Abel, U.S. Army (Ret.)"
 h=open(SRC).read()
-h=h.replace("(DRAFT v10)","(DRAFT v11)")
+h=h.replace("(DRAFT v10)","(DRAFT "+os.environ.get("DECKVER","v11")+")")
 css=""".narr{position:absolute;z-index:6;display:flex;align-items:center;gap:.6em;cursor:pointer;
 background:rgba(20,16,12,.80);color:#F4EEE4;border:1px solid rgba(225,180,108,.7);border-radius:999px;
 font:600 clamp(10px,1.15vw,16px) Arial,Helvetica,sans-serif;letter-spacing:.03em;padding:.55em 1.1em .55em .6em;transition:background .3s,border-color .3s}
